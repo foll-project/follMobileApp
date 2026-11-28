@@ -8,7 +8,7 @@ plugins {
     kotlin("kapt")
 }
 
-private val DEFAULT_API_BASE_URL = "https://foll-backend-iot-h5hkb3czhwedhph0.brazilsouth-01.azurewebsites.net/"
+private val DEFAULT_API_BASE_URL = "https://foll-kong-nznacxnfgq-uc.a.run.app/"
 
 android {
     namespace = "pe.edu.upc.follmobileapp"
