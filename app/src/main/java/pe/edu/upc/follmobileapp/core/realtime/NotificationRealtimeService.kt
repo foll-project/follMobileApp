@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import pe.edu.upc.follmobileapp.core.di.NetworkModule
+import pe.edu.upc.follmobileapp.core.notifications.LocalNotifier
 import pe.edu.upc.follmobileapp.features.care.domain.repository.PatientRepository
 import pe.edu.upc.follmobileapp.features.communication.domain.repository.CommunicationRepository
 import pe.edu.upc.follmobileapp.features.emergency.data.local.dao.FallEventDao
@@ -42,6 +43,7 @@ import java.util.TimeZone
  *    de la tarjeta correspondiente.
  */
 class NotificationRealtimeService(
+    private val appContext: android.content.Context,
     private val fallEventDao: FallEventDao,
     private val patientRepository: PatientRepository,
     private val communicationRepository: CommunicationRepository,
@@ -162,6 +164,11 @@ class NotificationRealtimeService(
                 // 1) Persistir preservando acknowledgedAt si ya fue atendida localmente.
                 //    REPLACE ciego borraba el estado "atendido" al re-llegar la misma notificación.
                 upsertNotificationPreservingAcknowledged(dto.toEntity())
+
+                // Aviso en la bandeja del sistema (antes solo se guardaba en Room).
+                if (!dto.isDeviceStatusEvent() || dto.notificationType == "LowBattery" || dto.notificationType == "DeviceDisconnected") {
+                    LocalNotifier.show(appContext, dto.title.orEmpty(), dto.body.orEmpty())
+                }
 
                 // 2) Si cambió el estado del dispositivo, refrescar batería/online.
                 if (dto.isDeviceStatusEvent()) {

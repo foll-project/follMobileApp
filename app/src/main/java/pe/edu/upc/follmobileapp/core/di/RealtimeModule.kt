@@ -15,6 +15,7 @@ object RealtimeModule {
         return service ?: synchronized(this) {
             service ?: run {
                 val instance = NotificationRealtimeService(
+                    appContext = context.applicationContext,
                     fallEventDao = CoreModule.provideFallEventDao(context),
                     patientRepository = CareDataModule.providePatientRepository(context),
                     communicationRepository = CommunicationModule.provideRepository(context),

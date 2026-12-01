@@ -20,6 +20,8 @@ class FollFirebaseMessagingService : FirebaseMessagingService() {
             TAG,
             "Push recibido: from=${message.from}, title=$title, body=$body, data=${message.data}"
         )
+        // En primer plano FCM no pinta nada por si solo: lo mostramos nosotros.
+        LocalNotifier.show(applicationContext, title, body)
     }
 
     private companion object {
